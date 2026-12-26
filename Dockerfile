@@ -1,18 +1,23 @@
+﻿# Étape 1 : construction de l'application
+FROM maven:3.9.9-eclipse-temurin-17 AS build
 
-# Image Java 17 légère
+WORKDIR /workspace
+
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn -B clean package
+
+# Étape 2 : image d'exécution
 FROM eclipse-temurin:17-jre
 
-# Répertoire de travail
 WORKDIR /app
 
-# Copier le JAR généré par Maven
-COPY target/bank-account-service-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=build /workspace/target/bank-account-service-0.0.1-SNAPSHOT.jar app.jar
 
-# Exécuter avec un utilisateur non privilégié
-USER 10001
+# Utilisateur non privilégié
+USER 10001:10001
 
-# Port de l'application
 EXPOSE 8082
 
-# Activer le profil production
 ENTRYPOINT ["java", "-Dspring.profiles.active=prod", "-jar", "app.jar"]
