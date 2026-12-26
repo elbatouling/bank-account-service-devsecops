@@ -1,8 +1,7 @@
-.git
+﻿.git
+.github
 .idea
 .mvn
-src
-target/*
-!target/bank-account-service-0.0.1-SNAPSHOT.jar
-*.log
+target
 .env
+*.log
