@@ -38,3 +38,21 @@ jobs:
           path: target/*.jar
           if-no-files-found: error
           retention-days: 7
+
+      - name: Install Syft
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/v1.58.0/install.sh | sudo sh -s -- -b /usr/local/bin
+          syft version
+
+      - name: Generate CycloneDX SBOM
+        run: |
+          syft scan file:target/bank-account-service-0.0.1-SNAPSHOT.jar \
+            -o cyclonedx-json=sbom.cyclonedx.json
+
+      - name: Upload CycloneDX SBOM
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bank-account-service-sbom
+          path: sbom.cyclonedx.json
+          if-no-files-found: error
+          retention-days: 7
