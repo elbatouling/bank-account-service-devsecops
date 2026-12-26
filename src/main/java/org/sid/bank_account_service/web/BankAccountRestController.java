@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api")
@@ -35,12 +36,14 @@ public class BankAccountRestController {
     }
 
     @PostMapping("/bankAccounts")
-    public BankAccountResponseDTO save(@RequestBody BankAccountRequestDTO dto) {
+    public BankAccountResponseDTO save(@Valid @RequestBody BankAccountRequestDTO dto) {
         return service.addAccount(dto);
     }
 
     @PutMapping("/bankAccounts/{id}")
-    public BankAccountResponseDTO update(@PathVariable String id, @RequestBody BankAccountRequestDTO dto) {
+    public BankAccountResponseDTO update(
+            @PathVariable String id,
+            @Valid @RequestBody BankAccountRequestDTO dto) {
         return service.updateAccount(id, dto);
     }
 
