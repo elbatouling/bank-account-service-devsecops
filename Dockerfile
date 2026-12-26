@@ -9,7 +9,14 @@ COPY src ./src
 RUN mvn -B clean package
 
 # Étape 2 : image d'exécution
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:17-jre-noble
+
+# Mise à jour des paquets système pour corriger les vulnérabilités
+USER root
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
