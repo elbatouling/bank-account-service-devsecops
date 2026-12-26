@@ -56,3 +56,26 @@ jobs:
           path: sbom.cyclonedx.json
           if-no-files-found: error
           retention-days: 7
+  attest:
+    name: Generate JAR provenance
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+
+    steps:
+      - name: Download JAR artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: bank-account-service-jar
+          path: artifacts
+
+      - name: Generate JAR provenance attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: artifacts/*.jar
