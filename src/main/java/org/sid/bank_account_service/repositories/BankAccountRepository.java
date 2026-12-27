@@ -9,7 +9,7 @@ import org.springframework.data.rest.core.annotation.RestResource;
 
 import java.util.List;
 
-@RepositoryRestResource(path = "bankAccounts")
+@RepositoryRestResource(path = "bankAccounts", exported = false)
 public interface BankAccountRepository extends JpaRepository<BankAccount, String> {
 
     @RestResource(path = "/byType")
