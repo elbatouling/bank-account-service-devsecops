@@ -17,6 +17,6 @@ public class SearchController {
 
     @GetMapping("/lab/search")
     public List<Map<String, Object>> search(@RequestParam String currency) {
-        return jdbc.queryForList("SELECT * FROM bank_account WHERE currency = '" + currency + "'");
+        return jdbc.queryForList("SELECT * FROM bank_account WHERE currency = ?", currency);
     }
 }
