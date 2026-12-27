@@ -8,6 +8,7 @@ import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 @Controller
@@ -30,12 +31,12 @@ public class BankAccountGraphQLController {
     }
 
     @MutationMapping
-    public BankAccountResponseDTO addAccount(@Argument BankAccountRequestDTO bankAccount) {
+    public BankAccountResponseDTO addAccount(@Argument @Valid BankAccountRequestDTO bankAccount) {
         return service.addAccount(bankAccount);
     }
 
     @MutationMapping
-    public BankAccountResponseDTO updateAccount(@Argument String id, @Argument BankAccountRequestDTO bankAccount) {
+    public BankAccountResponseDTO updateAccount(@Argument String id, @Argument @Valid BankAccountRequestDTO bankAccount) {
         return service.updateAccount(id, bankAccount);
     }
 
