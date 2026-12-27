@@ -1,0 +1,11 @@
+rules:
+  - id: sql-concatenation
+    languages: [java]
+    severity: ERROR
+    message: Requete SQL construite par concatenation (risque d'injection)
+    patterns:
+      - pattern-either:
+          - pattern: $JDBC.query($A + $B, ...)
+          - pattern: $JDBC.queryForList($A + $B, ...)
+      - pattern-not: $JDBC.query("..." + "...", ...)
+      - pattern-not: $JDBC.queryForList("..." + "...", ...)
