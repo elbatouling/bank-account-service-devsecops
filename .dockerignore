@@ -3,5 +3,8 @@
 .idea
 .mvn
 target
+!target/
+target/*
+!target/bank-account-service-0.0.1-SNAPSHOT.jar
 .env
 *.log
