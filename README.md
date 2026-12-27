@@ -24,7 +24,29 @@ L'application repose sur Spring Boot et expose des API REST et GraphQL.
 - Supprimer un compte bancaire.
 - Valider les données reçues par l'API REST.
 
-## 4. Construction avec Maven
+## 4. API GraphQL
+
+Le schéma GraphQL est défini dans le fichier `src/main/resources/graphql/schema.graphqls`.
+
+L'application expose les endpoints suivants en environnement de développement :
+
+- **GraphQL :** `http://localhost:8082/graphql`
+- **GraphiQL :** `http://localhost:8082/graphiql`
+
+Les opérations disponibles sont :
+
+**Queries :**
+- `accountsList` : consulter la liste des comptes.
+- `bankAccountById` : consulter un compte par son identifiant.
+
+**Mutations :**
+- `addAccount` : créer un compte.
+- `updateAccount` : modifier un compte.
+- `deleteAccount` : supprimer un compte.
+
+Les requêtes et mutations ont été testées depuis l'interface GraphiQL.
+
+## 5. Construction avec Maven
 
 Sous Windows :
 
@@ -32,7 +54,7 @@ Sous Windows :
 .\mvnw.cmd clean package
 ```
 
-## 5. Construction de l'image Docker
+## 6. Construction de l'image Docker
 
 ```powershell
 docker build -t bank-account-service:devsecops-v2 .
@@ -40,7 +62,7 @@ docker build -t bank-account-service:devsecops-v2 .
 
 Le Dockerfile utilise deux étapes : une étape de compilation Maven et une étape d'exécution avec Java 17.
 
-## 6. Exécution du conteneur
+## 7. Exécution du conteneur
 
 ```powershell
 docker run -d --name bank-account-devsecops-v2 -p 8086:8082 bank-account-service:devsecops-v2
@@ -54,14 +76,14 @@ API REST :
 
 `http://localhost:8086/api/bankAccounts`
 
-## 7. Vérification
+## 8. Vérification
 
 ```powershell
 docker ps
 docker logs bank-account-devsecops-v2
 ```
 
-## 8. Profil de production
+## 9. Profil de production
 
 Le conteneur utilise le profil Spring `prod`.
 
