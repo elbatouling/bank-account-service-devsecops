@@ -1,0 +1,23 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 1,
+  "EndLine": 1,
+  "StartColumn": 1,
+  "EndColumn": 44,
+  "Match": "api_key = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "config-lab.properties",
+  "SymlinkFile": "",
+  "Commit": "6128e34d165242a033e32e206b636c76b8213da5",
+  "Link": "https://github.com/elbatouling/bank-account-service-devsecops/blob/6128e34d165242a033e32e206b636c76b8213da5/config-lab.properties#L1",
+  "Entropy": 5,
+  "Author": "Elbatoul Hnagnag",
+  "Email": "elbatoul.hnagnag@uit.ac.ma",
+  "Date": "2026-12-26T20:37:26Z",
+  "Message": "lab: faux secret",
+  "Tags": [],
+  "Fingerprint": "6128e34d165242a033e32e206b636c76b8213da5:config-lab.properties:generic-api-key:1"
+ }
+]
